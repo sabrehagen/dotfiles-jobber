@@ -4,7 +4,11 @@ jobs:
     cmd: ~/.config/scripts/desktop-environment-build-dotfiles-trigger.sh
     time: '*/5'
     onError: Continue
+  vcsh-update:
+    cmd: ~/.config/scripts/vcsh-update.sh
+    time: '*/30 * * * * *'
+    onError: Continue
   wallpaper:
-    cmd: zsh -c 'DISPLAY=:1 ~/.config/scripts/wal.sh'
+    cmd: ~/.config/scripts/wal.sh
     time: 0 0 */6
     onError: Continue
