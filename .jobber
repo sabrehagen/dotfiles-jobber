@@ -1,11 +1,11 @@
 version: 1.4
 jobs:
   desktop-environment-build-dotfiles:
-    cmd: grep --quiet '^Discharging$' /sys/class/power_supply/BAT*/status 2>/dev/null || $HOME/.config/scripts/host-ssh.sh busctl get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager org.freedesktop.NetworkManager Metered 2>/dev/null | grep --quiet --extended-regexp 'u [13]$' || $HOME/.config/scripts/desktop-environment-build-dotfiles-trigger.sh
-    time: '0 * * * * *'
+    cmd: $HOME/.config/scripts/desktop-environment-build-dotfiles-trigger.sh
+    time: '*/5'
     onError: Continue
   vcsh-update:
-    cmd: grep --quiet '^Discharging$' /sys/class/power_supply/BAT*/status 2>/dev/null || $HOME/.config/scripts/host-ssh.sh busctl get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager org.freedesktop.NetworkManager Metered 2>/dev/null | grep --quiet --extended-regexp 'u [13]$' || $HOME/.config/scripts/vcsh-update.sh
+    cmd: $HOME/.config/scripts/vcsh-update.sh
     time: '0 */5 * * * *'
     onError: Continue
   wallpaper:
