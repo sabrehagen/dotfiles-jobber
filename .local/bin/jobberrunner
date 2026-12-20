@@ -1,0 +1,8 @@
+#!/bin/sh
+
+sudo install --directory --owner $USER /var/jobber/$(id --user)
+
+exec /usr/local/libexec/jobberrunner \
+  --tempdir /tmp \
+  --unixsocket /var/jobber/$(id --user)/cmd.sock \
+  $HOME/.jobber
